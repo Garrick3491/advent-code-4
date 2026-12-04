@@ -35,6 +35,14 @@ fn part_one(input: &str) -> usize {
     total_instructions
 }
 
+fn part_two(input: &str) -> usize {
+    // join all the barcodes into a single string
+    let barcodes: Vec<&str> = input.lines().collect();
+    let joined_barcodes = barcodes.join("");
+    // then find the shortest pattern that can print the joined barcodes
+    min_instructions(&joined_barcodes)
+}
+
 fn main() {
     // println!("Hello, world!");
 
@@ -48,6 +56,7 @@ fn main() {
     println!("{}", min_instructions("rgbrgbrgbr"));   // 3
 
     println!("{}", part_one(&input));
+    println!("{}", part_two(&input));
 
 
 }
